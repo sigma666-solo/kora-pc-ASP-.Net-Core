@@ -1,0 +1,30 @@
+# --- .NET build artifacts ---
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# --- Rider / VS / VS Code ---
+.vs/
+.idea/
+*.DotSettings.user
+
+# --- local environment (не коммитим секреты и локальные БД) ---
+appsettings.*.local.json
+.env
+*.pfx
+
+# --- локальный PostgreSQL-кластер (dev-only, см. docs/MIGRATION-PLAN.md) ---
+.pgdata/
+.pgdata.log
+
+# --- инструменты и кэш NuGet внутри воркспейса (обход read-only $HOME) ---
+.tools/
+.nuget-cache/
+
+# --- временные/скретч-каталоги ---
+.scratch/

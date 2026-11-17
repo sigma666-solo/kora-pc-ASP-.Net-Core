@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KoraPc.Web/KoraPc.Web.csproj" />
+  </Folder>
+</Solution>
