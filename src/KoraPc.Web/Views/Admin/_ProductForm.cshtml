@@ -1,0 +1,131 @@
+@model ProductFormPage
+
+@{
+    var isEdit = Model.Id is > 0;
+    var imageDataUrl = ViewBag.ImageDataUrl as string;
+}
+
+<form asp-action="@(isEdit ? "Edit" : "Create")" method="post" enctype="multipart/form-data" class="kora-admin-form">
+    @Html.AntiForgeryToken()
+
+    @if (isEdit)
+    {
+        <input asp-for="Id" type="hidden" />
+    }
+
+    <div asp-validation-summary="ModelOnly" class="kora-admin-validation-summary" role="alert"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="kora-admin-card">
+                <h2 class="kora-admin-card-title">Основное</h2>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Brand" class="form-label"></label>
+                        <input asp-for="Brand" class="form-control" />
+                        <span asp-validation-for="Brand" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="CategoryId" class="form-label"></label>
+                        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"></select>
+                        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Price" class="form-label"></label>
+                        <input asp-for="Price" class="form-control" />
+                        <span asp-validation-for="Price" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input asp-for="InStock" class="form-check-input" />
+                            <label asp-for="InStock" class="form-check-label"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kora-admin-card">
+                <h2 class="kora-admin-card-title">Характеристики</h2>
+                <p class="kora-admin-card-note mb-4">Необязательно: заполняйте по типу комплектующего.</p>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label asp-for="Socket" class="form-label"></label>
+                        <input asp-for="Socket" class="form-control" placeholder="AM5" />
+                        <span asp-validation-for="Socket" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="MemoryType" class="form-label"></label>
+                        <input asp-for="MemoryType" class="form-control" placeholder="DDR5" />
+                        <span asp-validation-for="MemoryType" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="FormFactor" class="form-label"></label>
+                        <input asp-for="FormFactor" class="form-control" placeholder="ATX" />
+                        <span asp-validation-for="FormFactor" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="StorageType" class="form-label"></label>
+                        <input asp-for="StorageType" class="form-control" placeholder="NVMe" />
+                        <span asp-validation-for="StorageType" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Wattage" class="form-label"></label>
+                        <input asp-for="Wattage" class="form-control" />
+                        <span asp-validation-for="Wattage" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="RecommendedPsuWattage" class="form-label"></label>
+                        <input asp-for="RecommendedPsuWattage" class="form-control" />
+                        <span asp-validation-for="RecommendedPsuWattage" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="PowerRequirement" class="form-label"></label>
+                        <input asp-for="PowerRequirement" class="form-control" />
+                        <span asp-validation-for="PowerRequirement" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="kora-admin-card">
+                <h2 class="kora-admin-card-title">Фотография</h2>
+                <p class="kora-admin-card-note mb-3">JPEG или PNG, до 2 МБ.</p>
+
+                <label asp-for="Photo" class="form-label">Файл изображения</label>
+                <input asp-for="Photo" class="form-control" type="file"
+                       accept="image/jpeg,image/png" />
+                <span asp-validation-for="Photo" class="text-danger small"></span>
+
+                <div class="kora-admin-preview">
+                    @if (imageDataUrl is not null)
+                    {
+                        <img class="kora-admin-preview-image" src="@imageDataUrl" alt="Текущее фото товара" />
+                        <p class="kora-admin-preview-caption mb-0">Текущее фото. Загрузите новый файл, чтобы заменить его.</p>
+                    }
+                    else
+                    {
+                        <p class="kora-admin-preview-caption mb-0">Превью появится после сохранения товара.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+        <button type="submit" class="btn kora-admin-submit">@(isEdit ? "Сохранить изменения" : "Добавить товар")</button>
+        <a class="btn kora-admin-cancel" asp-action="Index">Отмена</a>
+    </div>
+</form>

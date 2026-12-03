@@ -1,40 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Kora PC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Kora PC</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-lg kora-navbar" aria-label="Основная навигация">
+            <div class="container">
+                <a class="navbar-brand kora-brand" asp-controller="Home" asp-action="Index" aria-label="Kora PC, главная">
+                    <img class="kora-brand-image" src="~/images/landing/kora-mark.png" alt="" />
+                    <span>Kora PC</span>
+                </a>
+                <button class="navbar-toggler kora-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#koraNav"
+                        aria-controls="koraNav" aria-expanded="false" aria-label="Открыть меню">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="koraNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link kora-nav-link active" asp-controller="Home" asp-action="Index">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link kora-nav-link" href="/builder">Конфигуратор</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link kora-nav-link" asp-controller="Admin" asp-action="Index">Управление</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn kora-nav-button" href="/builder">Начать сборку</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
+    <main role="main" class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="kora-footer">
         <div class="container">
-            &copy; 2026 - Kora PC
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                <a class="navbar-brand kora-brand kora-brand-footer mb-0" asp-controller="Home" asp-action="Index">
+                    <img class="kora-brand-image" src="~/images/landing/kora-mark.png" alt="" />
+                    <span>Kora PC</span>
+                </a>
+                <p class="mb-0 kora-footer-copy">&copy; 2026 Kora PC. Собираем с умом.</p>
+            </div>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

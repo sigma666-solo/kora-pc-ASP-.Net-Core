@@ -1,31 +1,1127 @@
+:root {
+  --kora-ink: #101410;
+  --kora-paper: #f4f6f0;
+  --kora-surface: #ffffff;
+  --kora-acid: #b9ef35;
+  --kora-coral: #e75d4d;
+  --kora-line: #d9ded4;
+  --bs-primary: #b9ef35;
+  --bs-primary-rgb: 185, 239, 53;
+  --bs-body-font-family: "IBM Plex Sans", sans-serif;
+  --bs-heading-font-family: "Manrope", sans-serif;
+}
+
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
   min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+  min-height: 100%;
+  color: var(--kora-ink);
+  background: var(--kora-paper);
+  font-family: "IBM Plex Sans", sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h1,
+h2,
+h3,
+.navbar-brand {
+  font-family: "Manrope", sans-serif;
+  letter-spacing: 0;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.kora-navbar {
+  min-height: 76px;
+  background: var(--kora-surface);
+  border-bottom: 1px solid var(--kora-line);
+}
+
+.kora-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--kora-ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.kora-brand-image {
+  width: 54px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.kora-nav-link {
+  color: #4e554d;
+  font-weight: 600;
+}
+
+.kora-nav-link.active,
+.kora-nav-link:hover {
+  color: var(--kora-ink);
+}
+
+.kora-nav-button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--kora-ink);
+  border-radius: 6px;
+  color: var(--kora-surface);
+  background: var(--kora-ink);
+  font-weight: 700;
+}
+
+.kora-nav-button:hover,
+.kora-nav-button:focus {
+  color: var(--kora-ink);
+  background: var(--kora-acid);
+  border-color: var(--kora-ink);
+}
+
+.kora-toggler {
+  border: 1px solid var(--kora-line);
+  border-radius: 6px;
+}
+
+.kora-hero {
+  position: relative;
+  min-height: 520px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: #1a2119;
+}
+
+.kora-hero-image {
+  position: absolute;
+  inset: 0 0 0 42%;
+  background-image: url("/images/landing/desktop-setup.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.kora-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1a2119 0%, #1a2119 42%, rgba(26, 33, 25, 0.12) 72%);
+}
+
+.kora-hero-inner {
+  position: relative;
+  z-index: 1;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.kora-eyebrow,
+.kora-section-eyebrow {
+  color: var(--kora-acid);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.kora-eyebrow {
+  margin-bottom: 18px;
+}
+
+.kora-hero-title {
+  max-width: 760px;
+  margin-bottom: 22px;
+  color: var(--kora-surface);
+  font-size: clamp(2.8rem, 7vw, 5.8rem);
+  line-height: 0.96;
+  font-weight: 800;
+}
+
+.kora-hero-copy {
+  max-width: 540px;
+  margin-bottom: 32px;
+  color: #dde3da;
+  font-size: 1.16rem;
+  line-height: 1.55;
+}
+
+.kora-primary-cta {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--kora-acid);
+  border-radius: 6px;
+  color: var(--kora-ink);
+  background: var(--kora-acid);
+  font-weight: 800;
+}
+
+.kora-primary-cta:hover,
+.kora-primary-cta:focus {
+  color: var(--kora-surface);
+  background: transparent;
+  border-color: var(--kora-surface);
+}
+
+.kora-text-link {
+  color: var(--kora-surface);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.kora-text-link:hover {
+  color: var(--kora-acid);
+}
+
+.kora-advantages {
+  background: var(--kora-paper);
+}
+
+.kora-section-eyebrow {
+  margin-bottom: 8px;
+  color: #66715f;
+}
+
+.kora-section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+}
+
+.kora-section-note {
+  color: #6e756b;
+}
+
+.kora-feature-card {
+  min-height: 210px;
+  border: 1px solid var(--kora-line);
+  border-radius: 8px;
+  padding: 26px;
+  background: var(--kora-surface);
+  box-shadow: none;
+}
+
+.kora-feature-card:hover {
+  border-color: #adb8a5;
+  transform: translateY(-3px);
+}
+
+.kora-feature-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 26px;
+  border-radius: 8px;
+  background: #192118;
+}
+
+.kora-feature-icon img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.kora-feature-title {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.kora-feature-copy {
+  margin-bottom: 0;
+  color: #697066;
+  line-height: 1.55;
+}
+
+.kora-footer {
+  padding: 30px 0;
+  border-top: 1px solid var(--kora-line);
+  background: var(--kora-surface);
+}
+
+.kora-brand-footer {
+  color: var(--kora-ink);
+}
+
+.kora-footer-copy {
+  color: #747b71;
+}
+
+.btn:focus,
+.btn:active:focus,
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.22rem rgba(185, 239, 53, 0.55);
+}
+
+.kora-builder-body {
+  min-height: 100vh;
+  background: #121713;
+}
+
+.kora-builder-header {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #30382f;
+  background: #171d18;
+}
+
+.kora-builder-header .kora-brand {
+  color: var(--kora-surface);
+}
+
+.kora-builder-back {
+  color: #d8dfd5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kora-builder-back:hover {
+  color: var(--kora-acid);
+}
+
+.kora-builder-shell {
+  min-height: calc(100vh - 68px);
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+}
+
+.kora-builder-sidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px 18px;
+  border-right: 1px solid #30382f;
+  background: #171d18;
+  color: var(--kora-surface);
+}
+
+.kora-build-progress {
+  padding: 0 8px 22px;
+}
+
+.kora-builder-eyebrow {
+  color: #9da898;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.kora-builder-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.kora-progress-count {
+  color: var(--kora-acid);
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+}
+
+.kora-progress {
+  height: 6px;
+  border-radius: 0;
+  background: #30382f;
+}
+
+.kora-progress-bar {
+  background: var(--kora-acid);
+}
+
+.kora-progress-copy {
+  margin-top: 8px;
+  color: #aab2a6;
+  font-size: 0.82rem;
+}
+
+.kora-category-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.kora-category-item {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: #dfe5dc;
+  text-decoration: none;
+}
+
+.kora-category-item:hover,
+.kora-category-item.active {
+  border-color: #485245;
+  color: var(--kora-surface);
+  background: #222a23;
+}
+
+.kora-category-item.active {
+  box-shadow: inset 3px 0 0 var(--kora-acid);
+}
+
+.kora-category-index {
+  color: #879182;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.kora-category-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kora-category-status {
+  grid-column: 2;
+  color: #8f998a;
+  font-size: 0.72rem;
+}
+
+.kora-build-summary {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid #30382f;
+  padding: 18px 8px 0;
+}
+
+.kora-build-summary strong {
+  color: var(--kora-acid);
+  font-family: "Manrope", sans-serif;
+  font-size: 1.15rem;
+}
+
+.kora-builder-workspace {
+  min-width: 0;
+  padding: 28px;
+  background: #f1f4ed;
+}
+
+.kora-workspace-toolbar {
+  min-height: 76px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--kora-line);
+  padding-bottom: 18px;
+}
+
+.kora-workspace-title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+}
+
+.kora-workspace-toolbar .kora-builder-eyebrow {
+  color: #697466;
+}
+
+.kora-tool-button {
+  min-height: 40px;
+  border: 1px solid #cbd3c5;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #747e70;
+  background: #fbfcf8;
+  font-weight: 700;
+}
+
+.kora-tool-primary {
+  border-color: #30382f;
+  color: var(--kora-surface);
+  background: #30382f;
+}
+
+.kora-workspace-head {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #657061;
+  font-weight: 700;
+}
+
+.kora-count-badge {
+  border: 1px solid #ccd4c5;
+  border-radius: 999px;
+  color: #53604f;
+  background: #fbfcf8;
+}
+
+.kora-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kora-builder-card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  min-height: 205px;
+  overflow: hidden;
+  border: 1px solid #d9dfd3;
+  border-radius: 8px;
+  background: var(--kora-surface);
+}
+
+.kora-builder-card-media {
+  min-height: 205px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-right: 1px solid #e1e5dc;
+  background: #e9ede5;
+}
+
+.kora-builder-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kora-builder-card-placeholder {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #cad2c3;
+  border-radius: 50%;
+  color: #7d8777;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+}
+
+.kora-builder-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.kora-builder-card-brand {
+  margin-bottom: 5px;
+  color: #798274;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.kora-builder-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.kora-builder-card-spec {
+  margin-bottom: 14px;
+  color: #697268;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.kora-builder-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.kora-builder-card-footer strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 1rem;
+}
+
+.kora-select-button {
+  min-height: 38px;
+  border: 1px solid var(--kora-acid);
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--kora-ink);
+  background: var(--kora-acid);
+  font-weight: 800;
+}
+
+.kora-select-button:disabled {
+  border-color: #d4dacd;
+  color: #969e91;
+  background: #edf0ea;
+}
+
+@media (max-width: 991.98px) {
+  .kora-builder-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .kora-product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .kora-builder-header {
+    min-height: 62px;
+  }
+
+  .kora-builder-shell {
+    display: block;
+  }
+
+  .kora-builder-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #30382f;
+  }
+
+  .kora-category-nav {
+    grid-auto-columns: 150px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .kora-category-item {
+    min-height: 56px;
+  }
+
+  .kora-build-summary {
+    display: none;
+  }
+
+  .kora-builder-workspace {
+    padding: 20px 16px 28px;
+  }
+
+  .kora-workspace-toolbar {
+    align-items: flex-start;
+  }
+
+  .kora-workspace-toolbar .kora-tool-button {
+    display: none;
+  }
+
+  .kora-builder-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .kora-builder-card-media {
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 430px) {
+  .kora-builder-back {
+    font-size: 0.86rem;
+  }
+
+  .kora-builder-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .kora-builder-card-body {
+    padding: 14px;
+  }
+}
+
+.kora-admin-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--kora-paper);
+}
+
+.kora-admin-header {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--kora-line);
+  background: var(--kora-surface);
+}
+
+.kora-admin-back {
+  color: #4e554d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kora-admin-back:hover {
+  color: var(--kora-ink);
+}
+
+.kora-admin-footer {
+  margin-top: auto;
+  padding: 18px 0;
+  border-top: 1px solid var(--kora-line);
+  background: var(--kora-surface);
+  color: #747b71;
+  font-size: 0.82rem;
+}
+
+.kora-admin-shell {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.kora-admin-shell-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.kora-admin-sidebar {
+  padding: 24px 16px;
+  border-right: 1px solid var(--kora-line);
+  background: var(--kora-surface);
+}
+
+.kora-admin-sidebar-title {
+  margin: 0 10px 12px;
+  color: #66715f;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.kora-admin-nav {
+  display: grid;
+  gap: 2px;
+}
+
+.kora-admin-nav-item {
+  min-height: 40px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #4e554d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kora-admin-nav-item:hover,
+.kora-admin-nav-item.active {
+  color: var(--kora-ink);
+  background: var(--kora-paper);
+}
+
+.kora-admin-nav-item.active {
+  box-shadow: inset 3px 0 0 var(--kora-acid);
+}
+
+.kora-admin-nav-index {
+  color: #879182;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.kora-admin-nav-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kora-admin-content {
+  min-width: 0;
+  padding: 28px;
+}
+
+.kora-admin-toolbar {
+  min-height: 70px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 1px solid var(--kora-line);
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.kora-admin-eyebrow {
+  color: #697466;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.kora-admin-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+}
+
+.kora-admin-search {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.kora-admin-search .form-control {
+  border-color: #cbd3c5;
+}
+
+.kora-admin-search .form-control:focus {
+  border-color: var(--kora-ink);
+  box-shadow: 0 0 0 0.22rem rgba(185, 239, 53, 0.55);
+}
+
+.kora-admin-search-button {
+  border: 1px solid var(--kora-ink);
+  color: var(--kora-surface);
+  background: var(--kora-ink);
+  font-weight: 700;
+}
+
+.kora-admin-search-button:hover {
+  color: var(--kora-ink);
+  background: var(--kora-acid);
+  border-color: var(--kora-ink);
+}
+
+.kora-admin-add {
+  border: 1px solid var(--kora-acid);
+  border-radius: 6px;
+  color: var(--kora-ink);
+  background: var(--kora-acid);
+  font-weight: 800;
+}
+
+.kora-admin-add:hover {
+  border-color: var(--kora-ink);
+  color: var(--kora-surface);
+  background: var(--kora-ink);
+}
+
+.kora-admin-alert {
+  border: 1px solid #f3c1ba;
+  color: #7d2b23;
+  background: #fdecea;
+}
+
+.kora-admin-result-note {
+  color: #657061;
+  font-weight: 600;
+}
+
+.kora-admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--kora-line);
+  border-radius: 8px;
+  background: var(--kora-surface);
+}
+
+.kora-admin-table thead th {
+  border-bottom-width: 1px;
+  font-size: 0.75rem;
+  color: #66715f;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.kora-admin-table tbody tr {
+  border-top: 1px solid var(--kora-line);
+}
+
+.kora-admin-th-photo {
+  width: 92px;
+}
+
+.kora-admin-thumb {
+  width: 64px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--kora-line);
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.kora-admin-thumb-empty {
+  color: #879182;
+  font-size: 1.1rem;
+}
+
+.kora-admin-product-name {
+  font-weight: 800;
+}
+
+.kora-admin-product-brand {
+  color: #798274;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.kora-admin-price {
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.kora-admin-badge-stock {
+  border: 1px solid #cfe78b;
+  color: #3c5410;
+  background: #effbc9;
+}
+
+.kora-admin-badge-out {
+  border: 1px solid #f3c1ba;
+  color: #7d2b23;
+  background: #fdecea;
+}
+
+.kora-admin-action {
+  border: 1px solid #cbd3c5;
+  color: var(--kora-ink);
+  background: var(--kora-surface);
+  font-weight: 700;
+}
+
+.kora-admin-action:hover {
+  border-color: var(--kora-ink);
+  background: var(--kora-paper);
+}
+
+.kora-admin-action-danger {
+  color: #a33b30;
+}
+
+.kora-admin-action-danger:hover {
+  border-color: #a33b30;
+  color: var(--kora-surface);
+  background: #a33b30;
+}
+
+.kora-admin-empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: #6e756b;
+}
+
+.kora-admin-form {
+  max-width: 1080px;
+}
+
+.kora-admin-card {
+  border: 1px solid var(--kora-line);
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 20px;
+  background: var(--kora-surface);
+}
+
+.kora-admin-card-title {
+  margin-bottom: 4px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.kora-admin-card-note {
+  color: #798274;
+  font-size: 0.86rem;
+}
+
+.kora-admin-preview {
+  margin-top: 16px;
+  border: 1px dashed #cbd3c5;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+
+.kora-admin-preview-image {
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.kora-admin-preview-caption {
+  color: #798274;
+  font-size: 0.8rem;
+}
+
+.kora-admin-submit {
+  border: 1px solid var(--kora-ink);
+  border-radius: 6px;
+  color: var(--kora-surface);
+  background: var(--kora-ink);
+  font-weight: 800;
+}
+
+.kora-admin-submit:hover {
+  color: var(--kora-ink);
+  background: var(--kora-acid);
+  border-color: var(--kora-ink);
+}
+
+.kora-admin-cancel {
+  border: 1px solid #cbd3c5;
+  border-radius: 6px;
+  color: #4e554d;
+  background: var(--kora-surface);
+  font-weight: 700;
+}
+
+.kora-admin-cancel:hover {
+  border-color: var(--kora-ink);
+  color: var(--kora-ink);
+}
+
+.kora-admin-validation-summary {
+  border: 1px solid #f3c1ba;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: #7d2b23;
+  background: #fdecea;
+}
+
+.kora-builder-card-selected {
+  border-color: #a7d431;
+  box-shadow: 0 0 0 1px #a7d431;
+}
+
+.kora-selected-mark {
+  color: #3c5410;
+  font-weight: 800;
+}
+
+.kora-remove-button {
+  min-height: 38px;
+  border: 1px solid #f3c1ba;
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: #7d2b23;
+  background: #fdecea;
+  font-weight: 800;
+}
+
+.kora-remove-button:hover {
+  border-color: #7d2b23;
+  background: #f6d7d2;
+}
+
+.kora-category-status-selected {
+  color: var(--kora-acid);
+}
+
+.kora-build-reset {
+  padding: 0 8px;
+}
+
+.kora-reset-button {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #485245;
+  border-radius: 6px;
+  color: #dfe5dc;
+  background: transparent;
+  font-weight: 700;
+}
+
+.kora-reset-button:hover:not(:disabled) {
+  border-color: var(--kora-acid);
+  color: var(--kora-acid);
+}
+
+.kora-reset-button:disabled {
+  opacity: 0.45;
+}
+
+.kora-builder-alert {
+  border: 1px solid #f3c1ba;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: #7d2b23;
+  background: #fdecea;
+  font-weight: 600;
+}
+
+.kora-build-parts {
+  border-top: 1px solid #30382f;
+  margin-top: 16px;
+  padding: 16px 8px 0;
+}
+
+.kora-build-parts-title {
+  color: #9da898;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.kora-build-parts-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.kora-build-parts-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  color: #dfe5dc;
+  font-size: 0.84rem;
+}
+
+.kora-build-parts-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kora-build-parts-price {
+  color: var(--kora-acid);
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+  .kora-admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kora-admin-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--kora-line);
+  }
+
+  .kora-admin-nav {
+    grid-auto-columns: 150px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .kora-admin-content {
+    padding: 20px 16px 28px;
+  }
+
+  .kora-admin-toolbar {
+    align-items: stretch;
+  }
+
+  .kora-admin-search {
+    order: 2;
+    max-width: none;
+    flex-basis: 100%;
+  }
 }

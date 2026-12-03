@@ -1,0 +1,54 @@
+@model IReadOnlyList<KoraPc.Web.Models.Product>
+
+@{
+    var selectedProductId = (int)(ViewData["SelectedProductId"] ?? 0);
+}
+
+<div class="kora-product-grid">
+    @foreach (var product in Model)
+    {
+        var isSelected = product.Id == selectedProductId;
+
+        <article class="kora-builder-card@(isSelected ? " kora-builder-card-selected" : "")">
+            <div class="kora-builder-card-media">
+                @if (product.PhotoBytes is { Length: > 0 })
+                {
+                    var imageSource = $"data:{product.PhotoContentType ?? "image/jpeg"};base64,{Convert.ToBase64String(product.PhotoBytes)}";
+                    <img src="@imageSource" alt="@product.Name" />
+                }
+                else
+                {
+                    <span class="kora-builder-card-placeholder" aria-hidden="true">K</span>
+                }
+            </div>
+
+            <div class="kora-builder-card-body">
+                <p class="kora-builder-card-brand">@product.Brand</p>
+                <h3>@product.Name</h3>
+                <p class="kora-builder-card-spec">@product.Description</p>
+
+                <div class="kora-builder-card-footer">
+                    <strong>@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</strong>
+
+                    @if (isSelected)
+                    {
+                        <span class="kora-selected-mark" aria-label="Выбрано">✓ Выбрано</span>
+                        <form asp-controller="Builder" asp-action="Remove" asp-route-categoryId="@product.CategoryId" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="kora-remove-button">Снять</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-controller="Builder" asp-action="Select" asp-route-productId="@product.Id" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="kora-select-button" disabled="@(!product.InStock)">
+                                Выбрать
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </article>
+    }
+</div>

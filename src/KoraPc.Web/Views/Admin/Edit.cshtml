@@ -1,0 +1,19 @@
+@model ProductFormPage
+
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Редактирование товара";
+}
+
+<div class="kora-admin-shell kora-admin-shell-single">
+    <section class="kora-admin-content" aria-label="Форма редактирования товара">
+        <div class="kora-admin-toolbar">
+            <div class="kora-admin-toolbar-heading">
+                <p class="kora-admin-eyebrow mb-1">Каталог</p>
+                <h1 class="kora-admin-title mb-0">@Model.Name</h1>
+            </div>
+        </div>
+
+        <partial name="_ProductForm" model="Model" />
+    </section>
+</div>

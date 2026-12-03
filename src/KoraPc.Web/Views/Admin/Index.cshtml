@@ -1,0 +1,73 @@
+@model List<Product>
+
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Управление каталогом";
+
+    var categories = ViewBag.Categories as List<Category> ?? [];
+    var categoryName = ViewBag.CategoryName as string ?? "Каталог";
+
+    var activeCategoryId = 0;
+    var queryCategoryId = Context.Request.Query["categoryId"].ToString();
+    if (!int.TryParse(queryCategoryId, out activeCategoryId))
+    {
+        activeCategoryId = Model.FirstOrDefault()?.CategoryId ?? categories.FirstOrDefault()?.Id ?? 0;
+    }
+}
+
+<div class="kora-admin-shell">
+    <aside class="kora-admin-sidebar">
+        <p class="kora-admin-sidebar-title">Категории</p>
+        <nav class="kora-admin-nav" aria-label="Категории каталога">
+            @foreach (var category in categories)
+            {
+                var isActive = category.Id == activeCategoryId;
+
+                <a class="kora-admin-nav-item@(isActive ? " active" : "")"
+                   asp-action="Index"
+                   asp-route-categoryId="@category.Id">
+                    <span class="kora-admin-nav-index">@category.SortOrder.ToString("00")</span>
+                    <span class="kora-admin-nav-name">@category.Name</span>
+                </a>
+            }
+        </nav>
+    </aside>
+
+    <section class="kora-admin-content" aria-label="Товары категории">
+        <div class="kora-admin-toolbar">
+            <div class="kora-admin-toolbar-heading">
+                <p class="kora-admin-eyebrow mb-1">Категория</p>
+                <h1 class="kora-admin-title mb-0">@categoryName</h1>
+            </div>
+
+            <form asp-action="Search" method="get" class="kora-admin-search" role="search">
+                <label class="visually-hidden" for="admin-search-input">Поиск по каталогу</label>
+                <input id="admin-search-input" class="form-control" type="search" name="query"
+                       placeholder="Название, бренд или описание" />
+                <button class="btn kora-admin-search-button" type="submit">Найти</button>
+            </form>
+
+            <a class="btn kora-admin-add" asp-action="Create" asp-route-categoryId="@activeCategoryId">
+                + Добавить товар
+            </a>
+        </div>
+
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="alert kora-admin-alert" role="alert">@errorMessage</div>
+        }
+
+        <div class="kora-admin-table-wrap">
+            @if (Model.Count == 0)
+            {
+                <div class="kora-admin-empty">
+                    <p class="mb-0">В этой категории пока нет товаров. Добавьте первый.</p>
+                </div>
+            }
+            else
+            {
+                <partial name="_ProductTable" model="Model" />
+            }
+        </div>
+    </section>
+</div>

@@ -2,7 +2,71 @@
     ViewData["Title"] = "Главная";
 }
 
-<div class="text-center">
-    <h1 class="display-4">kora-pc</h1>
-    <p class="text-muted">Заглушка лендинга. Настоящая вёрстка на Bootstrap — Этап 2.</p>
-</div>
+<section class="kora-hero" aria-labelledby="hero-title">
+    <div class="kora-hero-image" aria-hidden="true"></div>
+    <div class="kora-hero-shade" aria-hidden="true"></div>
+    <div class="container kora-hero-inner">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <p class="kora-eyebrow">Сборка без компромиссов</p>
+                <h1 id="hero-title" class="kora-hero-title">Seize the Means of Computation</h1>
+                <p class="kora-hero-copy">Подберите совместимые комплектующие, проверьте требования и соберите ПК под свои задачи.</p>
+                <div class="d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
+                    <a class="btn btn-primary btn-lg kora-primary-cta" href="/builder">Start Building</a>
+                    <a class="kora-text-link" href="#advantages">Как это работает</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="advantages" class="kora-advantages py-5" aria-labelledby="advantages-title">
+    <div class="container py-2">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+            <div>
+                <p class="kora-section-eyebrow">Система сборки</p>
+                <h2 id="advantages-title" class="kora-section-title mb-0">Все решения на одном экране</h2>
+            </div>
+            <p class="kora-section-note mb-0">От процессора до корпуса</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+            <div class="col">
+                <article class="card kora-feature-card h-100">
+                    <div class="kora-feature-icon" aria-hidden="true">
+                        <img src="~/images/landing/performance.png" alt="" />
+                    </div>
+                    <h3 class="kora-feature-title">Совместимость</h3>
+                    <p class="kora-feature-copy">Проверка сокетов, форм-факторов и энергопотребления на каждом шаге.</p>
+                </article>
+            </div>
+            <div class="col">
+                <article class="card kora-feature-card h-100">
+                    <div class="kora-feature-icon" aria-hidden="true">
+                        <img src="~/images/landing/full-control.png" alt="" />
+                    </div>
+                    <h3 class="kora-feature-title">Каталог компонентов</h3>
+                    <p class="kora-feature-copy">Модели для рабочих, игровых и учебных задач. Ассортимент можно расширять.</p>
+                </article>
+            </div>
+            <div class="col">
+                <article class="card kora-feature-card h-100">
+                    <div class="kora-feature-icon" aria-hidden="true">
+                        <img src="~/images/landing/better-value.png" alt="" />
+                    </div>
+                    <h3 class="kora-feature-title">Прозрачная цена</h3>
+                    <p class="kora-feature-copy">Видите итоговую стоимость сборки по мере выбора комплектующих.</p>
+                </article>
+            </div>
+            <div class="col">
+                <article class="card kora-feature-card h-100">
+                    <div class="kora-feature-icon" aria-hidden="true">
+                        <img src="~/images/landing/save-builds.png" alt="" />
+                    </div>
+                    <h3 class="kora-feature-title">Сохранение сборки</h3>
+                    <p class="kora-feature-copy">В результате получите целостную конфигурацию и выбранные компоненты.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,21 @@
+@model IReadOnlyList<KoraPc.Web.Models.Category>
+
+@{
+    var activeCategoryId = (int)(ViewData["ActiveCategoryId"] ?? 1);
+    var selection = ViewData["Selection"] as IDictionary<int, int> ?? new Dictionary<int, int>();
+}
+
+<nav class="kora-category-nav" aria-label="Категории комплектующих">
+    @foreach (var category in Model)
+    {
+        var isActive = category.Id == activeCategoryId;
+        var isSelected = selection.ContainsKey(category.Id);
+
+        <a class="kora-category-item@(isActive ? " active" : "")"
+           href="/builder?categoryId=@category.Id">
+            <span class="kora-category-index">@category.SortOrder.ToString("00")</span>
+            <span class="kora-category-name">@category.Name</span>
+            <span class="kora-category-status@(isSelected ? " kora-category-status-selected" : "")">@(isSelected ? "Выбран" : "Не выбран")</span>
+        </a>
+    }
+</nav>

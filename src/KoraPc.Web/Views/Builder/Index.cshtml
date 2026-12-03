@@ -1,0 +1,67 @@
+@{
+    Layout = "_LayoutBuilder";
+    ViewData["Title"] = "Конфигуратор";
+
+    var activeCategoryId = (int)(ViewData["CategoryId"] ?? 1);
+    var selectedCount = (int)(ViewData["SelectedCount"] ?? 0);
+    var totalPrice = (decimal)(ViewData["TotalPrice"] ?? 0m);
+    var selection = ViewData["Selection"] as IDictionary<int, int> ?? new Dictionary<int, int>();
+    var selectedProductId = selection.TryGetValue(activeCategoryId, out var productId) ? productId : 0;
+    var selectedProducts = ViewData["SelectedProducts"] as List<Product> ?? [];
+}
+
+<div class="kora-builder-shell">
+    <aside class="kora-builder-sidebar">
+        @await Component.InvokeAsync("BuildProgress", new { selectedCount, totalCount = 10 })
+
+        @await Component.InvokeAsync("CategoryList", new { activeCategoryId, selection })
+
+        @if (selectedProducts.Count > 0)
+        {
+            <div class="kora-build-parts">
+                <p class="kora-build-parts-title">Ваша сборка</p>
+                <ul class="kora-build-parts-list">
+                    @foreach (var product in selectedProducts)
+                    {
+                        <li>
+                            <span class="kora-build-parts-name">@product.Name</span>
+                            <span class="kora-build-parts-price">@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <div class="kora-build-summary">
+            <span>Итого</span>
+            <strong>@totalPrice.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</strong>
+        </div>
+
+        <form asp-controller="Builder" asp-action="Reset" method="post" class="kora-build-reset">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="kora-reset-button" @(selectedCount == 0 ? "disabled" : null)>
+                Очистить сборку
+            </button>
+        </form>
+    </aside>
+
+    <section class="kora-builder-workspace" aria-labelledby="cpu-title">
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="kora-builder-alert" role="alert">@errorMessage</div>
+        }
+
+        <div class="kora-workspace-toolbar">
+            <div>
+                <p class="kora-builder-eyebrow mb-1">Категория</p>
+                <h2 id="cpu-title" class="kora-workspace-title mb-0">Комплектующие</h2>
+            </div>
+        </div>
+
+        @await Component.InvokeAsync("ProductCard", new
+        {
+            categoryId = activeCategoryId,
+            selectedProductId
+        })
+    </section>
+</div>
