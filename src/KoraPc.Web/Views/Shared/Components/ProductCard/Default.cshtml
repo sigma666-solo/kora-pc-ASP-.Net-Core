@@ -30,23 +30,32 @@
                 <div class="kora-builder-card-footer">
                     <strong>@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</strong>
 
-                    @if (isSelected)
-                    {
-                        <span class="kora-selected-mark" aria-label="Выбрано">✓ Выбрано</span>
-                        <form asp-controller="Builder" asp-action="Remove" asp-route-categoryId="@product.CategoryId" method="post">
+                    <div class="d-inline-flex align-items-center gap-2">
+                        <form asp-controller="Cart" asp-action="Add" asp-route-productId="@product.Id" asp-route-categoryId="@product.CategoryId" method="post">
                             @Html.AntiForgeryToken()
-                            <button type="submit" class="kora-remove-button">Снять</button>
-                        </form>
-                    }
-                    else
-                    {
-                        <form asp-controller="Builder" asp-action="Select" asp-route-productId="@product.Id" method="post">
-                            @Html.AntiForgeryToken()
-                            <button type="submit" class="kora-select-button" disabled="@(!product.InStock)">
-                                Выбрать
+                            <button type="submit" class="kora-cart-button" disabled="@(!product.InStock)">
+                                В корзину
                             </button>
                         </form>
-                    }
+
+                        @if (isSelected)
+                        {
+                            <span class="kora-selected-mark" aria-label="Выбрано">✓ Выбрано</span>
+                            <form asp-controller="Builder" asp-action="Remove" asp-route-categoryId="@product.CategoryId" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="kora-remove-button">Снять</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Builder" asp-action="Select" asp-route-productId="@product.Id" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="kora-select-button" disabled="@(!product.InStock)">
+                                    Выбрать
+                                </button>
+                            </form>
+                        }
+                    </div>
                 </div>
             </div>
         </article>

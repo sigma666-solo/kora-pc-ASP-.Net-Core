@@ -1093,6 +1093,160 @@ h3,
   white-space: nowrap;
 }
 
+.kora-cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #4e554d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kora-cart-link:hover {
+  color: var(--kora-ink);
+}
+
+.kora-cart-badge {
+  min-width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  padding: 0 6px;
+  color: var(--kora-ink);
+  background: var(--kora-acid);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.kora-cart-button {
+  min-height: 38px;
+  border: 1px solid var(--kora-ink);
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--kora-surface);
+  background: var(--kora-ink);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.kora-cart-button:hover:not(:disabled) {
+  color: var(--kora-ink);
+  background: var(--kora-acid);
+  border-color: var(--kora-ink);
+}
+
+.kora-cart-button:disabled {
+  opacity: 0.5;
+}
+
+.kora-cart-page {
+  min-height: 60vh;
+}
+
+.kora-cart-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--kora-line);
+  border-radius: 8px;
+  background: var(--kora-surface);
+}
+
+.kora-cart-table thead th {
+  border-bottom-width: 1px;
+  color: #66715f;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.kora-cart-thumb {
+  width: 64px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--kora-line);
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.kora-cart-thumb-empty {
+  color: #879182;
+  font-size: 1.1rem;
+}
+
+.kora-cart-product-name {
+  font-weight: 800;
+}
+
+.kora-cart-product-brand {
+  color: #798274;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.kora-cart-price {
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.kora-cart-remove {
+  border: 1px solid #f3c1ba;
+  color: #7d2b23;
+  background: #fdecea;
+  font-weight: 700;
+}
+
+.kora-cart-remove:hover {
+  border-color: #7d2b23;
+  background: #f6d7d2;
+  color: #7d2b23;
+}
+
+.kora-cart-clear {
+  border: 1px solid #cbd3c5;
+  color: #4e554d;
+  background: var(--kora-surface);
+  font-weight: 700;
+}
+
+.kora-cart-clear:hover {
+  border-color: var(--kora-ink);
+  color: var(--kora-ink);
+}
+
+.kora-cart-total {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  border-top: 1px solid var(--kora-line);
+  padding: 16px 8px 0;
+  font-size: 1.05rem;
+}
+
+.kora-cart-total strong {
+  color: var(--kora-ink);
+  font-family: "Manrope", sans-serif;
+  font-size: 1.5rem;
+}
+
+.kora-cart-empty {
+  border: 1px dashed #cbd3c5;
+  border-radius: 8px;
+  padding: 56px 24px;
+  text-align: center;
+  background: var(--kora-surface);
+}
+
+.kora-cart-empty-title {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
 @media (max-width: 767.98px) {
   .kora-admin-shell {
     grid-template-columns: minmax(0, 1fr);

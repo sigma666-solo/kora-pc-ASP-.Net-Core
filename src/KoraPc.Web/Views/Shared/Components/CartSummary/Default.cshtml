@@ -1,0 +1,11 @@
+@{
+    var cartCount = (int)(ViewData["CartCount"] ?? 0);
+}
+
+<a class="kora-cart-link" asp-controller="Cart" asp-action="Index">
+    Корзина
+    @if (cartCount > 0)
+    {
+        <span class="kora-cart-badge">@cartCount</span>
+    }
+</a>

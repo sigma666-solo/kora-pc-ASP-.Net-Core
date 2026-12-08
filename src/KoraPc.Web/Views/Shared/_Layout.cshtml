@@ -33,6 +33,9 @@
                         <li class="nav-item">
                             <a class="nav-link kora-nav-link" asp-controller="Admin" asp-action="Index">Управление</a>
                         </li>
+                        <li class="nav-item">
+                            @await Component.InvokeAsync("CartSummary")
+                        </li>
                         <li class="nav-item ms-lg-2">
                             <a class="btn kora-nav-button" href="/builder">Начать сборку</a>
                         </li>
