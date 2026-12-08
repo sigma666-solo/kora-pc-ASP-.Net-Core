@@ -34,54 +34,41 @@
         }
         else
         {
-            <div class="kora-cart-table-wrap">
-                <table class="table align-middle kora-cart-table mb-0">
-                    <thead>
-                        <tr>
-                            <th scope="col">Товар</th>
-                            <th scope="col">Цена</th>
-                            <th scope="col">Кол-во</th>
-                            <th scope="col">Сумма</th>
-                            <th scope="col" class="text-end">Действия</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var product in Model)
-                        {
-                            var quantity = cart[product.Id];
-                            var lineTotal = product.Price * quantity;
+            <div class="kora-cart-list">
+                @foreach (var product in Model)
+                {
+                    var quantity = cart[product.Id];
+                    var lineTotal = product.Price * quantity;
 
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center gap-3">
-                                        @if (product.PhotoBytes is { Length: > 0 })
-                                        {
-                                            var imageSource = $"data:{product.PhotoContentType ?? "image/jpeg"};base64,{Convert.ToBase64String(product.PhotoBytes)}";
-                                            <img class="kora-cart-thumb" src="@imageSource" alt="@product.Name" />
-                                        }
-                                        else
-                                        {
-                                            <span class="kora-cart-thumb kora-cart-thumb-empty" aria-hidden="true">🖼</span>
-                                        }
-                                        <div>
-                                            <div class="kora-cart-product-name">@product.Name</div>
-                                            <div class="kora-cart-product-brand">@product.Brand</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="kora-cart-price">@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</td>
-                                <td>@quantity</td>
-                                <td class="kora-cart-price">@lineTotal.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</td>
-                                <td class="text-end">
-                                    <form asp-controller="Cart" asp-action="Remove" asp-route-productId="@product.Id" method="post" class="d-inline">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="btn btn-sm kora-cart-remove">Убрать</button>
-                                    </form>
-                                </td>
-                            </tr>
+                    <article class="kora-cart-item">
+                        @if (product.PhotoBytes is { Length: > 0 })
+                        {
+                            var imageSource = $"data:{product.PhotoContentType ?? "image/jpeg"};base64,{Convert.ToBase64String(product.PhotoBytes)}";
+                            <img class="kora-cart-thumb" src="@imageSource" alt="@product.Name" />
                         }
-                    </tbody>
-                </table>
+                        else
+                        {
+                            <span class="kora-cart-thumb kora-cart-thumb-empty" aria-hidden="true">🖼</span>
+                        }
+
+                        <div class="kora-cart-item-info">
+                            <div class="kora-cart-product-name">@product.Name</div>
+                            <div class="kora-cart-product-brand">@product.Brand</div>
+                            <div class="kora-cart-item-meta">
+                                <span>@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</span>
+                                <span class="kora-cart-item-qty">× @quantity</span>
+                            </div>
+                        </div>
+
+                        <div class="kora-cart-item-side">
+                            <strong class="kora-cart-price">@lineTotal.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</strong>
+                            <form asp-controller="Cart" asp-action="Remove" asp-route-productId="@product.Id" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm kora-cart-remove">Убрать</button>
+                            </form>
+                        </div>
+                    </article>
+                }
             </div>
 
             <div class="kora-cart-total">

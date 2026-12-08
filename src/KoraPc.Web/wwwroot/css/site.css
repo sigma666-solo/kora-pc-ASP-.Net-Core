@@ -1152,6 +1152,70 @@ h3,
   background: var(--kora-surface);
 }
 
+.kora-cart-list {
+  display: grid;
+  gap: 12px;
+}
+
+.kora-cart-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--kora-line);
+  border-radius: 8px;
+  padding: 16px;
+  background: var(--kora-surface);
+}
+
+.kora-cart-item .kora-cart-thumb {
+  width: 96px;
+  height: 72px;
+}
+
+.kora-cart-item-info {
+  min-width: 0;
+}
+
+.kora-cart-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  color: #697066;
+  font-size: 0.9rem;
+}
+
+.kora-cart-item-qty {
+  font-weight: 700;
+}
+
+.kora-cart-item-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 575.98px) {
+  .kora-cart-item {
+    grid-template-columns: 72px minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .kora-cart-item .kora-cart-thumb {
+    width: 72px;
+    height: 56px;
+  }
+
+  .kora-cart-item-side {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
 .kora-cart-table thead th {
   border-bottom-width: 1px;
   color: #66715f;
@@ -1245,6 +1309,41 @@ h3,
   font-family: "Manrope", sans-serif;
   font-size: 1.3rem;
   font-weight: 800;
+}
+
+.kora-error-page {
+  min-height: 60vh;
+}
+
+.kora-error-box {
+  max-width: 640px;
+  border: 1px solid var(--kora-line);
+  border-radius: 10px;
+  padding: 40px;
+  background: var(--kora-surface);
+}
+
+.kora-error-title {
+  margin-bottom: 14px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+}
+
+.kora-error-copy {
+  color: #697066;
+  line-height: 1.6;
+}
+
+.kora-error-request {
+  margin-top: 18px;
+  color: #798274;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 575.98px) {
+  .kora-error-box {
+    padding: 24px;
+  }
 }
 
 @media (max-width: 767.98px) {
